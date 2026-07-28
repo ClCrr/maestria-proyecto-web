@@ -3,15 +3,10 @@
 **Materia:** Desarrollo de Aplicaciones para Internet - Maestría en
 Sistemas
 ## Descripción del Proyecto
-[Escribe un párrafo de 3 a 5 líneas explicando de qué tratará tu
-SaaS final.
-Ejemplo: "Sistema de gestión de tickets de soporte técnico que
-utilizará inteligencia artificial para clasificar automáticamente
-la urgencia de los reportes y asignarlos al área
-correspondiente..."]
+Es un SaaS que automatiza la recolección de datos desde tablas de una página web. Identifica objetos específicos mediante reglas configurables y extrae únicamente la información relevante. Los datos se organizan y almacenan para facilitar su consulta, análisis o integración con otros sistemas.
 ## Stack Tecnológico
 * **Frontend:** Angular
 
 * **Backend:** Java + Spring Boot
-* **Base de Datos:** [Por definir]
-* **IA:** Spring AI + Modelos de Lenguaje
+* **Base de Datos:** Neon
+* **IA:** Spring AI + ChatGPT + GitHub Copilot
