@@ -12,25 +12,39 @@
 
   <mat-card *ngIf="relic">
 
-    <h1>{{ relic.name }}</h1>
+    <mat-card-title>{{ relic.name }}</mat-card-title>
 
-    <h3>Era: {{ relic.era }}</h3>
+    <mat-card-subtitle>
+      Era: {{ relic.era }}
+    </mat-card-subtitle>
 
-    <div *ngFor="let reward of relic.rewards">
+    <table border ="1" width="100%">
 
-      <p>
-        {{ reward.item }}
-        -
-        {{ reward.ducats }}
-        ducats
-        -
-        {{ reward.rarity }}
-        -
-        {{ reward.chance }}%
-      </p>
+      <thead>
+        <tr>
+          <th>Objeto</th>
+          <th>Ducats</th>
+          <th>Rareza</th>
+          <th>Probabilidad</th>
+        </tr>
+      </thead>
 
-    </div>
+      <tbody>
+
+        <tr *ngFor="let reward of relic.rewards">
+
+          <td>{{ reward.item }}</td>
+          <td>{{ reward.ducats }}</td>
+          <td>{{ reward.rarity }}</td>
+          <td>{{ reward.chance }}%</td>
+
+        </tr>
+
+      </tbody>
+
+    </table>
 
   </mat-card>
+  <pre>{{ relic | json }}</pre>
 
 </div>
