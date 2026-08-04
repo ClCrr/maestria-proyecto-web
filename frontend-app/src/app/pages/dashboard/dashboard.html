@@ -1,24 +1,36 @@
 <mat-toolbar color="primary">
-  <span>Mi App</span>
+  <span>Warframe Relic Finder</span>
 
-  <span class="spacer"></span>
+  <span style="flex: 1 1 auto;"></span>
 
-  <button mat-raised-button color="accent" (click)="logout()">
-    Cerrar Sesión
+  <button mat-raised-button color="warn" (click)="logout()">
+    Cerrar sesión
   </button>
 </mat-toolbar>
 
-<div class="dashboard-container">
-  <mat-card>
-    <mat-card-header>
-      <mat-card-title>Bienvenido</mat-card-title>
-      <mat-card-subtitle>Dashboard Principal</mat-card-subtitle>
-    </mat-card-header>
+<div style="padding:20px">
 
-    <mat-card-content>
+  <mat-card *ngIf="relic">
+
+    <h1>{{ relic.name }}</h1>
+
+    <h3>Era: {{ relic.era }}</h3>
+
+    <div *ngFor="let reward of relic.rewards">
+
       <p>
-        Has iniciado sesión correctamente. Bienvenido a la aplicación.
+        {{ reward.item }}
+        -
+        {{ reward.ducats }}
+        ducats
+        -
+        {{ reward.rarity }}
+        -
+        {{ reward.chance }}%
       </p>
-    </mat-card-content>
+
+    </div>
+
   </mat-card>
+
 </div>
