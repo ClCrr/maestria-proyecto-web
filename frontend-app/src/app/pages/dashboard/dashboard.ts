@@ -28,38 +28,56 @@ export class DashboardComponent implements OnInit {
 
   relic?: Relic;
 
-  private http = inject(HttpClient);
+  nombreRelic: string = '';
+
+  private relicService = inject(RelicService);
   private router = inject(Router);
   private changeDetector = inject(ChangeDetectorRef);
 
+
   ngOnInit(): void {
 
-  console.log('DashboardComponent initialized');
+  }
 
-  this.http
-  .get<Relic>('http://localhost:8080/api/relics?name=Lith A1')
-  .subscribe({
-    next: (data) => {
 
-      console.log('Respuesta del backend:', data);
+  buscar(): void {
 
-      this.relic = data;
-
-      this.changeDetector.detectChanges();
-
-    },
-    error: (err) => {
-      console.error(err);
+    if (!this.nombreRelic.trim()) {
+      return;
     }
-  });
 
+    this.relicService
+      .buscarRelic(this.nombreRelic)
+      .subscribe({
+
+        next: (data) => {
+
+          this.relic = data;
+
+          this.changeDetector.detectChanges();
+
+        },
+
+        error: (err) => {
+
+          console.error('Error buscando reliquia:', err);
+
+          this.relic = undefined;
+
+        }
+
+      });
 
   }
+
 
   logout(): void {
+
     localStorage.removeItem('token');
     localStorage.removeItem('user');
+
     this.router.navigate(['/login']);
+
   }
 
-} 
+}
