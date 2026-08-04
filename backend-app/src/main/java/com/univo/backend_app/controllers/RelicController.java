@@ -1,27 +1,52 @@
 package com.univo.backend_app.controllers;
 
 import com.univo.backend_app.models.RelicDTO;
-import com.univo.backend_app.models.RewardDTO;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RequestParam;
-import org.springframework.web.bind.annotation.RestController;
+import com.univo.backend_app.repositories.RelicRepository;
 import com.univo.backend_app.services.RelicService;
+
+import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
+
 @RestController
 @RequestMapping("/api/relics")
+@CrossOrigin(origins = "http://localhost:4200")
 public class RelicController {
 
-    private final RelicService relicService;
 
-    public RelicController(RelicService relicService) {
+    private final RelicService relicService;
+    private final RelicRepository relicRepository;
+
+
+    public RelicController(
+            RelicService relicService,
+            RelicRepository relicRepository
+    ) {
+
         this.relicService = relicService;
+        this.relicRepository = relicRepository;
+
     }
+
+
 
     @GetMapping
-    public RelicDTO buscarRelic(@RequestParam String name) {
-        return relicService.buscarRelic(name);
+    public List<RelicDTO> obtenerTodas() {
+
+        return relicRepository.findAll();
+
     }
+
+
+
+    @GetMapping("/search")
+    public RelicDTO buscarRelic(
+            @RequestParam String name
+    ) {
+
+        return relicService.buscarRelic(name);
+
+    }
+
 }

@@ -10,6 +10,88 @@
 
 <div style="padding:20px">
 
+  <div class="search-container">
+
+    <mat-form-field appearance="outline">
+
+      <mat-label>Buscar reliquia</mat-label>
+
+      <input
+        matInput
+        [(ngModel)]="nombreRelic"
+        placeholder="Ejemplo: Lith A1">
+
+    </mat-form-field>
+
+
+    <button
+      mat-raised-button
+      color="primary"
+      (click)="buscar()">
+
+      Buscar
+
+    </button>
+
+  </div>
+
+  <mat-card>
+
+    <mat-card-title>
+      Reliquias disponibles
+    </mat-card-title>
+
+    <table border="1" width="100%">
+
+      <thead>
+
+        <tr>
+          <th>Nombre</th>
+          <th>Era</th>
+          <th>Recompensas</th>
+          <th>Acciones</th>
+        </tr>
+
+      </thead>
+
+      <tbody>
+
+        <tr *ngFor="let relic of relics">
+
+          <td>
+            {{ relic.name }}
+          </td>
+
+          <td>
+            {{ relic.era }}
+          </td>
+
+          <td>
+            {{ relic.rewards?.length ?? 0 }}
+          </td>
+
+
+          <td>
+
+            <button
+              mat-raised-button
+              color="primary"
+              (click)="seleccionar(relic)">
+
+              Ver
+
+            </button>
+
+          </td>
+
+        </tr>
+
+      </tbody>
+
+    </table>
+
+  </mat-card>
+
   <mat-card *ngIf="relic">
 
     <mat-card-title>{{ relic.name }}</mat-card-title>
@@ -45,6 +127,6 @@
     </table>
 
   </mat-card>
-  <pre>{{ relic | json }}</pre>
+  <pre>{{ relics | json }}</pre>
 
 </div>

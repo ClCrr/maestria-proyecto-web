@@ -3,6 +3,8 @@ import { Router } from '@angular/router';
 import { MatToolbarModule } from '@angular/material/toolbar';
 import { MatButtonModule } from '@angular/material/button';
 import { MatCardModule } from '@angular/material/card';
+import { MatFormFieldModule } from '@angular/material/form-field';
+import { MatInputModule } from '@angular/material/input';
 import { HttpClient } from '@angular/common/http';
 import { Relic } from '../../models/relic';
 import { MatTableModule } from '@angular/material/table';
@@ -18,6 +20,8 @@ import { ChangeDetectorRef, Component, inject, OnInit } from '@angular/core';
     MatToolbarModule,
     MatButtonModule,
     MatCardModule,
+    MatFormFieldModule,
+    MatInputModule,
     MatTableModule,
     FormsModule
   ],
@@ -25,6 +29,8 @@ import { ChangeDetectorRef, Component, inject, OnInit } from '@angular/core';
   styleUrls: ['./dashboard.css']
 })
 export class DashboardComponent implements OnInit {
+
+  relics: Relic[] = [];
 
   relic?: Relic;
 
@@ -37,7 +43,37 @@ export class DashboardComponent implements OnInit {
 
   ngOnInit(): void {
 
-  }
+  this.cargarReliquias();
+
+}
+
+
+cargarReliquias(): void {
+
+  this.relicService
+      .obtenerTodas()
+      .subscribe({
+
+        next:(data)=>{
+
+          console.log(
+            "Reliquias Neon:",
+            data
+          );
+
+          this.relics = data;
+
+        },
+
+        error:(err)=>{
+
+          console.error(err);
+
+        }
+
+      });
+
+}
 
 
   buscar(): void {
@@ -71,6 +107,15 @@ export class DashboardComponent implements OnInit {
   }
 
 
+  seleccionar(relic: Relic): void {
+
+    this.relic = relic;
+
+    this.changeDetector.detectChanges();
+
+  }
+
+
   logout(): void {
 
     localStorage.removeItem('token');
@@ -80,4 +125,4 @@ export class DashboardComponent implements OnInit {
 
   }
 
-}
+} 
