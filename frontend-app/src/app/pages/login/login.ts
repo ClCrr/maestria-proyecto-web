@@ -4,11 +4,11 @@ import { MatInputModule } from '@angular/material/input';
 import { MatButtonModule } from '@angular/material/button';
 import { Router } from '@angular/router'; // Para navegar mediante código
 @Component({
-selector: 'app-login',
-standalone: true,
-imports: [MatCardModule, MatInputModule, MatButtonModule], 
-templateUrl: './login.html',
-styleUrl: './login.css'
+  selector: 'app-login',
+  standalone: true,
+  imports: [MatCardModule, MatInputModule, MatButtonModule],
+  templateUrl: './login.html',
+  styleUrls: ['./login.css']
 })
 export class LoginComponent {
 // Inyectamos el router para poder cambiar de pantalla
