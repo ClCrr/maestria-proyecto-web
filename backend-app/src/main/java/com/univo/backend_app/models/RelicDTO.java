@@ -6,7 +6,7 @@ public class RelicDTO {
 
     private String name;
     private String era;
-    private List<RewardDTO> rewards;
+    private List<RewardDTO> reward  s;
 
     public RelicDTO() {
     }
