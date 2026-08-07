@@ -78,33 +78,31 @@ cargarReliquias(): void {
 
   buscar(): void {
 
-    if (!this.nombreRelic.trim()) {
-      return;
-    }
-
-    this.relicService
-      .buscarRelic(this.nombreRelic)
-      .subscribe({
-
-        next: (data) => {
-
-          this.relic = data;
-
-          this.changeDetector.detectChanges();
-
-        },
-
-        error: (err) => {
-
-          console.error('Error buscando reliquia:', err);
-
-          this.relic = undefined;
-
-        }
-
-      });
-
+  if (!this.nombreRelic.trim()) {
+    return;
   }
+
+  this.relicService.buscarRelic(this.nombreRelic)
+    .subscribe({
+
+      next: (data) => {
+
+        this.relic = data;
+
+        // Volver a cargar la tabla desde Neon
+        this.cargarReliquias();
+
+      },
+
+      error: (err) => {
+
+        console.error("Error buscando reliquia:", err);
+
+      }
+
+    });
+
+}
 
 
   seleccionar(relic: Relic): void {
